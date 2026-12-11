@@ -74,14 +74,21 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     style: const TextStyle(color: kGreyColor),
                   ),
                   const SizedBox(height: 24),
-                  const Text('Email or Staff ID', style: TextStyle(fontWeight: FontWeight.w600)),
+                  const Text(
+                    'Email, Admission No. or Staff ID',
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
                   const SizedBox(height: 6),
+                  // Plain text keyboard, not the email one: admission
+                  // numbers like "HPS/2026/001" need "/" and capitals.
                   TextField(
                     controller: _emailController,
-                    keyboardType: TextInputType.emailAddress,
+                    keyboardType: TextInputType.text,
+                    autocorrect: false,
+                    enableSuggestions: false,
                     decoration: const InputDecoration(
-                      prefixIcon: Icon(Icons.mail_outline),
-                      hintText: 'Enter email or staff ID',
+                      prefixIcon: Icon(Icons.person_outline),
+                      hintText: 'Email, admission no. or staff ID',
                     ),
                   ),
                   const SizedBox(height: 16),
